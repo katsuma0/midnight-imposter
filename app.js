@@ -20,17 +20,19 @@
   /* ---------- settings ---------- */
   const clamp = n => Math.min(MAX_PLAYERS, Math.max(MIN_PLAYERS, Math.round(Number(n)) || MIN_PLAYERS));
   const allCats = () => CATEGORIES.map(c => c.id);
-  const savedCats = read(local, "cats", null);
-  const keptCats = Array.isArray(savedCats) ? savedCats.filter(id => allCats().includes(id)) : [];
+  function sessionCats() {
+    const saved = read(session, "cats", []);
+    return Array.isArray(saved) ? saved.filter(id => allCats().includes(id)) : [];
+  }
   const settings = {
     players: clamp(read(local, "players", 4)),
     hint: read(local, "hint", true) !== false,
-    cats: new Set(keptCats.length ? keptCats : allCats()),
+    cats: new Set(sessionCats()),                     // a new visit starts with no category picked; a reload keeps them
     theme: String(read(local, "theme", "")),
   };
   function saveSettings() {
     write(local, "players", settings.players); write(local, "hint", settings.hint);
-    write(local, "cats", [...settings.cats]); write(local, "theme", settings.theme);
+    write(session, "cats", [...settings.cats]); write(local, "theme", settings.theme);
   }
   const savedUsed = read(local, "used", []);
   const used = new Set(Array.isArray(savedUsed) ? savedUsed : []);
@@ -53,8 +55,8 @@
     for (const c of CATEGORIES) {
       if (!settings.cats.has(c.id)) continue;
       for (const entry of c.words) {
-        const cut = entry.indexOf("|");
-        all.push({ word: entry.slice(0, cut), hint: entry.slice(cut + 1), cat: c.name });
+        const [word, ...hints] = entry.split("|");
+        all.push({ word, hints, cat: c.name });
       }
     }
     let pool = all.filter(w => !used.has(w.word));
@@ -63,7 +65,8 @@
       for (const w of all) used.delete(w.word);
       pool = all.length > 1 ? all.filter(w => w.word !== last) : all;
     }
-    const pick = pool[rand(pool.length)];
+    const w = pool[rand(pool.length)];
+    const pick = { word: w.word, cat: w.cat, hint: w.hints.length ? w.hints[rand(w.hints.length)] : null };
     used.add(pick.word); write(local, "used", [...used]);
     return pick;
   }
@@ -105,6 +108,11 @@
     if (data) node.setAttribute(data, "");
     return node;
   }
+  function fit(node, max) {                         // largest size (up to max) at which no word has to break
+    let size = max;
+    node.style.fontSize = size + "px";
+    while (size > 18 && node.scrollWidth > node.clientWidth + 1) node.style.fontSize = (size -= 2) + "px";
+  }
   const view = {
     setup() {
       $("count").textContent = settings.players;
@@ -139,16 +147,14 @@
       back.dataset.role = r.imposter ? "imposter" : "civilian";
       if (r.imposter) {
         back.replaceChildren(
-          el("div", "label", "You are the"), el("div", "word imp", "Imposter"),
-          el("div", "sub", r.hint ? "Blend in. Your hint:" : "Blend in. No hint this round."));
+          el("div", "label", "You are the"), el("div", "word imp", "Imposter"));
         if (r.hint) back.append(el("div", "hint", r.hint, "data-hint"));
       } else {
         const word = el("div", "word", r.word, "data-word");
-        word.style.fontSize = (r.word.length <= 6 ? 54 : r.word.length <= 9 ? 44 : r.word.length <= 14 ? 36 : 30) + "px";
         back.replaceChildren(
-          el("div", "label cat-tag", r.cat, "data-cat"), el("div", "label", "Secret word"), word,
-          el("div", "sub", "Remember it. Don't say it out loud."));
+          el("div", "label cat-tag", r.cat, "data-cat"), el("div", "label", "Secret word"), word);
       }
+      if (!r.imposter) fit(back.querySelector("[data-word]"), 54);
       $("card").classList.add("open");
       after(450, () => { if (shown) $("nextBtn").classList.remove("hide"); });
     },
@@ -173,7 +179,7 @@
     answer() {
       $("impNum").textContent = round.imposter + 1;
       $("resCat").textContent = round.cat;
-      $("resWord").textContent = round.word;
+      $("resWord").textContent = round.word; fit($("resWord"), 30);
       $("resHint").textContent = round.hint ? "The imposter's hint was “" + round.hint + "”" : "The imposter had no hint";
       $("revealCard").classList.add("open");
       $("result").classList.add("revealed");

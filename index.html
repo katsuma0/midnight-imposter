@@ -109,13 +109,13 @@ button { font:inherit; color:inherit; }
 .front .tap { position:absolute; bottom:26px; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; animation:nudge 1.6s ease-in-out infinite; }
 @keyframes nudge { 50% { transform:translateY(-6px); opacity:.5; } }
 .back { background:var(--ink); color:var(--paper); transform:rotateY(180deg); }
-.back .word { font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-.03em; line-height:.95; margin:10px 0; overflow-wrap:anywhere; font-size:46px; }
+.back .word { font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-.03em; line-height:.95; margin:10px 0; max-width:100%; overflow-wrap:normal; font-size:46px; }
 .back .word.imp { color:var(--accent); }
 .back .sub { font-size:14px; font-weight:600; opacity:.7; line-height:1.35; max-width:15em; }
 .back .hint { margin-top:18px; padding:10px 18px; border-radius:99px; background:var(--paper); color:var(--ink); font-weight:900; font-size:18px; }
 .back .cat-tag { position:absolute; top:22px; }
 .wordbox { margin:14px 0 10px; padding:14px 18px; border-radius:18px; border:1.5px solid rgba(245,240,232,.18); width:100%; }
-.wordbox .w { font-size:28px; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-.03em; line-height:1; margin-top:6px; overflow-wrap:anywhere; }
+.wordbox .w { font-size:28px; font-weight:900; font-style:italic; text-transform:uppercase; letter-spacing:-.03em; line-height:1; margin-top:6px; overflow-wrap:normal; }
 #deal .btn, .actions { transition:opacity .3s, transform .3s var(--ease); width:100%; }
 #deal .btn.hide { opacity:0; transform:translateY(12px); pointer-events:none; }
 #result .post { display:none; }
@@ -146,7 +146,6 @@ button { font:inherit; color:inherit; }
     <div class="spacer"></div>
     <div>
       <h1>Midnight <span>Imposter</span></h1>
-      <p>One phone. One secret word. One of you is faking it.</p>
     </div>
     <div class="spacer"></div>
     <div>

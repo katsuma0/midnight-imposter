@@ -5,87 +5,87 @@
 // new id (app.js has a small picture for each id; an unknown id gets a plain dot).
 const CATEGORIES = [
   { id: "food", name: "Food", words: [
-    "Carbonara|eggs|bacon|Rome", "Sushi|rice|chopsticks|platter", "Pizza|Friday night|delivery|slice", "Tacos|messy|street food|salsa", "Ramen|instant|broth|late night",
-    "Burger|stack|grill|drive-thru", "Pancakes|butter|brunch|syrup", "Lasagna|layers|oven|Garfield", "Curry|mild|takeaway|spices", "Dumplings|steam|folding|chopsticks",
-    "Guacamole|ripe|mashed|party", "Croissant|French|cafe|crumbs", "Burrito|foil|wrapped|beans", "Steak|sizzle|knife|grill", "Fondue|melted|Swiss|sharing",
-    "Omelette|breakfast|frying pan|fillings", "Caesar Salad|dressing|parmesan|croutons", "Mac and Cheese|comfort|orange|kids menu", "Hot Dog|bun|mustard|barbecue", "Waffles|grid|syrup|Belgium"
+    "Carbonara|eggs|pepper|creamy", "Sushi|expensive|chef|fresh", "Pizza|leftovers|box|crust", "Tacos|messy|folded|crunchy", "Ramen|student|cheap|midnight",
+    "Burger|stack|napkins|sesame", "Pancakes|weekend|tower|flat", "Lasagna|oven|family|heavy", "Curry|yellow|takeaway|sweat", "Dumplings|pinch|soft|steam",
+    "Guacamole|ripe|party|green", "Croissant|morning|crumbs|cafe", "Burrito|foil|lunch|wrapped", "Steak|Sunday|sizzle|bloody", "Fondue|melted|sharing|winter",
+    "Omelette|breakfast|fold|pan", "Caesar Salad|garlic|dressing|healthy", "Mac and Cheese|orange|kids|baked", "Hot Dog|summer|stand|stadium", "Waffles|grid|crispy|syrup"
   ] },
   { id: "snacks", name: "Snacks & Drinks", words: [
-    "Popcorn|handful|salty|bucket", "Coffee|dark|Monday|refill", "Bubble Tea|straw|chewy|Taiwan", "Champagne|celebration|victory|toast", "Donut|frosting|dozen|police",
-    "Ice Cream|summer|freezer|cone", "Chocolate|Swiss|gift|wrapper", "Pretzel|dough|knot|Oktoberfest", "Milkshake|brain freeze|blender|diner", "Lemonade|squeeze|refreshing|stand",
-    "Cotton Candy|cloud|fair|sugar rush", "Nachos|cheesy|triangle|jalapeno", "Cheesecake|New York|crust|slice", "Energy Drink|can|caffeine|all-nighter", "Marshmallow|roasted|squishy|campfire",
-    "Wine|aged|vintage|date night", "Cookie|crumbs|jar|milk", "Honey|jar|sore throat|sticky", "Potato Chips|dip|vending machine|party bowl", "Tea|leaves|kettle|British"
+    "Popcorn|salty|bucket|fluffy", "Coffee|dark|ritual|queue", "Bubble Tea|straw|chewy|sweet", "Champagne|celebration|expensive|pop", "Donut|frosting|ring|dozen",
+    "Ice Cream|summer|drip|toppings", "Chocolate|gift|wrapper|melt", "Pretzel|dough|knot|Germany", "Milkshake|diner|cold|vanilla", "Lemonade|yellow|ice|homemade",
+    "Cotton Candy|cloud|fair|sticky", "Nachos|cheesy|triangle|sharing", "Cheesecake|New York|crust|rich", "Energy Drink|can|exam|gamer", "Marshmallow|squishy|white|campfire",
+    "Wine|fancy|aged|cork", "Cookie|oven|chips|warm", "Honey|sore throat|spoon|golden", "Potato Chips|dip|greasy|bag", "Tea|leaves|cup|British"
   ] },
   { id: "animals", name: "Animals", words: [
-    "Penguin|tuxedo|waddle|ice", "Giraffe|spots|treetops|safari", "Elephant|memory|trunk|circus", "Octopus|squishy|suction|ink", "Kangaroo|jump|Australia|boxing",
-    "Owl|forest|big eyes|night shift", "Dolphin|playful|clever|splash", "Flamingo|pink|long legs|pool float", "Sloth|hanging|lazy|slow motion", "Bee|worker|flowers|fuzzy",
-    "Zebra|herd|barcode|savanna", "Shark|teeth|fin|beach closed", "Camel|oasis|thirsty|sandstorm", "Peacock|confident|ball gown|show-off", "Bat|wings|cave|upside down",
-    "Chameleon|tongue|camouflage|mood", "Wolf|villain|moon|pack", "Parrot|cage|pirate|chatty", "Hedgehog|prickly|hibernate|ball", "Lion|cub|king|Africa"
+    "Penguin|tuxedo|ice|slide", "Giraffe|spots|safari|patient", "Elephant|wrinkles|ears|circus", "Octopus|squishy|clever|ink", "Kangaroo|baby|jump|boxing",
+    "Owl|forest|night shift|branch", "Dolphin|splash|smile|squeak", "Flamingo|lake|balance|lawn", "Sloth|hanging|tree|jungle", "Bee|flowers|fuzzy|garden",
+    "Zebra|herd|barcode|savanna", "Shark|deep|movie|teeth", "Camel|ride|oasis|thirsty", "Peacock|confident|colorful|fan", "Bat|wings|echo|night",
+    "Chameleon|slow|eyes|mood", "Wolf|villain|grey|pack", "Parrot|cage|loud|copy", "Hedgehog|hibernate|ball|cute", "Lion|lazy|golden|cub"
   ] },
   { id: "objects", name: "Everyday Objects", words: [
-    "Umbrella|puddles|forecast|London", "Mirror|outfit|makeup|bathroom", "Toothbrush|minty|two minutes|bedtime", "Candle|spa|birthday|romantic", "Scissors|blades|haircut|crafts",
-    "Backpack|school|straps|hiking", "Pillow|fluffy|fight|sleepover", "Key|jingle|lost|door", "Wallet|cash|leather|receipts", "Sunglasses|squint|summer|celebrity",
-    "Ladder|superstition|painter|rungs", "Clock|hands|ticking|wall", "Remote|couch|lost|channels", "Blanket|cozy|fort|winter", "Stapler|office|paper|click",
-    "Balloon|pop|party|helium", "Fridge|leftovers|groceries|magnets", "Headphones|bass|tangled|commute", "Lightbulb|switch|ceiling|glass", "Zipper|stuck|jacket|teeth"
+    "Umbrella|puddles|forecast|London", "Mirror|outfit|makeup|bathroom", "Toothbrush|minty|two minutes|bedtime", "Candle|spa|blackout|birthday", "Scissors|blades|haircut|crafts",
+    "Backpack|school|heavy|zip", "Pillow|fluffy|fight|case", "Key|jingle|lost|door", "Wallet|cash|pocket|cards", "Sunglasses|summer|celebrity|beach",
+    "Ladder|superstition|painter|tall", "Clock|wall|round|numbers", "Remote|couch|buttons|batteries", "Blanket|fort|winter|wool", "Stapler|office|paper|click",
+    "Balloon|float|string|pop", "Fridge|groceries|hum|midnight", "Headphones|bass|commute|quiet", "Lightbulb|ceiling|idea|glass", "Zipper|stuck|jacket|teeth"
   ] },
   { id: "places", name: "Places", words: [
-    "Airport|overpriced|goodbye|announcements", "Library|due date|studying|shelves", "Casino|luck|chips|Vegas", "Hospital|corridors|visitors|waiting room", "Gym|mirrors|membership|locker",
-    "Zoo|field trip|cages|feeding time", "Cinema|sold out|back row|popcorn", "Beach|towel|seagulls|barefoot", "Museum|tour|ancient|statues", "Gas Station|road trip|snacks|fill up",
-    "Hotel|suitcase|balcony|room service", "Farm|muddy|barn|tractor", "Aquarium|gift shop|glass|tanks", "Bakery|flour|early|smell", "Laundromat|coins|folding|spin",
-    "Prison|guard|escape|bars", "Campsite|mosquitoes|tent|marshmallows", "Nightclub|sticky floor|guest list|bouncer", "Supermarket|discount|aisle|trolley", "Playground|dizzy|swings|childhood"
+    "Airport|trolley|queue|announcements", "Library|card|studying|whisper", "Casino|chips|lights|carpet", "Hospital|waiting|visitors|gown", "Gym|mirrors|headphones|January",
+    "Zoo|keeper|school|field trip", "Cinema|sold out|back row|dark", "Beach|salty|umbrella|summer", "Museum|quiet|old|bones", "Gas Station|snacks|smell|highway",
+    "Hotel|breakfast|suitcase|balcony", "Farm|muddy|early|fresh", "Aquarium|gift shop|glass|blue", "Bakery|warm|flour|bread", "Laundromat|coins|folding|spin",
+    "Prison|guard|bars|uniform", "Campsite|mosquitoes|tent|stars", "Nightclub|loud|sticky floor|bouncer", "Supermarket|discount|receipt|list", "Playground|dizzy|sand|scraped knee"
   ] },
   { id: "world", name: "Cities & Landmarks", words: [
-    "Paris|romance|croissant|fashion", "Eiffel Tower|stairs|postcard|sparkle", "Pyramids|camel|ancient|blocks", "Great Wall of China|long|bricks|ancient", "Statue of Liberty|harbor|torch|ferry",
-    "Tokyo|neon|crowded|sushi", "New York|honking|subway|skyline", "London|bridge|rainy|royal", "Venice|sinking|gondola|masks", "Las Vegas|jackpot|desert|neon",
-    "Hollywood|director|red carpet|audition", "Grand Canyon|echo|layers|Arizona", "Mount Everest|oxygen|climbers|summit", "Niagara Falls|raincoat|mist|border", "Dubai|skyscraper|desert|luxury",
-    "Rome|roads|ancient|pizza", "Hawaii|honeymoon|paradise|surfboard", "Antarctica|expedition|blizzard|penguins", "Taj Mahal|marble|love|India", "Stonehenge|pillars|mystery|circle"
+    "Paris|river|art|bread", "Eiffel Tower|stairs|postcard|metal", "Pyramids|camel|blocks|sand", "Great Wall of China|long|bricks|visible", "Statue of Liberty|harbor|torch|green",
+    "Tokyo|crowded|trains|bright", "New York|honking|yellow|busy", "London|bridge|royal|red", "Venice|sinking|masks|romance", "Las Vegas|jackpot|desert|wedding",
+    "Hollywood|director|red carpet|audition", "Grand Canyon|layers|deep|view", "Mount Everest|oxygen|snow|flag", "Niagara Falls|raincoat|mist|border", "Dubai|luxury|gold|heat",
+    "Rome|pizza|roads|ancient", "Hawaii|flowers|garland|paradise", "Antarctica|expedition|blizzard|research", "Taj Mahal|marble|love|white", "Stonehenge|pillars|mystery|circle"
   ] },
   { id: "jobs", name: "Jobs", words: [
-    "Firefighter|siren|helmet|ladder", "Dentist|nervous|drill|appointment", "Pilot|uniform|runway|jet lag", "Chef|tasting|knives|kitchen", "Teacher|patience|quiz|whiteboard",
-    "Lifeguard|whistle|tower|red", "Detective|notebook|footprints|evidence", "Astronaut|floating|helmet|rocket", "Plumber|toolbox|drip|leak", "Barista|the usual|steam|tip jar",
-    "Lawyer|suit|court|argue", "Farmer|harvest|tractor|rooster", "Surgeon|steady|mask|gloves", "Photographer|smile|lens|wedding", "Mechanic|overalls|garage|grease",
-    "Librarian|glasses|whisper|shelves", "DJ|crowd|dance floor|requests", "Magician|cards|volunteer|secret", "Journalist|deadline|headline|interview", "Waiter|tray|tip|menu"
+    "Firefighter|siren|helmet|calendar", "Dentist|mint|white|nervous", "Pilot|uniform|runway|jet lag", "Chef|yelling|hat|tasting", "Teacher|summer|apple|patience",
+    "Lifeguard|whistle|tower|tan", "Detective|notebook|coat|evidence", "Astronaut|floating|training|suit", "Plumber|van|emergency|toolbox", "Barista|the usual|steam|names",
+    "Lawyer|court|expensive|talking", "Farmer|rooster|boots|early", "Surgeon|mask|gloves|hands", "Photographer|wedding|flash|smile", "Mechanic|overalls|engine|garage",
+    "Librarian|glasses|whisper|shelves", "DJ|crowd|booth|late", "Magician|volunteer|secret|cape", "Journalist|deadline|interview|headline", "Waiter|menu|apron|tray"
   ] },
   { id: "sports", name: "Sports & Games", words: [
-    "Soccer|tackle|stadium|chanting", "Basketball|jersey|sneakers|buzzer", "Tennis|serve|headband|umpire", "Golf|club|cart|polo shirt", "Swimming|lanes|towel|breath",
-    "Boxing|bell|gloves|rounds", "Baseball|strike|glove|catch", "Surfing|balance|wetsuit|waves", "Skiing|goggles|lift|chalet", "Bowling|shoes|date night|lane",
-    "Ice Hockey|Canada|skates|teeth", "Volleyball|net|sand|spike", "Chess|castle|queen|thinking", "Poker|expression|stakes|dealer", "Darts|pub|aim|board",
-    "Marathon|blisters|training|medal", "Karate|barefoot|kick|discipline", "Archery|bullseye|aim|string", "Gymnastics|chalk|flexible|beam", "Fencing|mask|sword|white"
+    "Soccer|tackle|stadium|chanting", "Basketball|sneakers|tall|court", "Tennis|grunt|white|grass", "Golf|quiet|green|club", "Swimming|towel|breath|lanes",
+    "Boxing|bell|gloves|ring", "Baseball|summer|strike|glove", "Surfing|balance|tan|waves", "Skiing|lift|snow|goggles", "Bowling|date night|socks|rental",
+    "Ice Hockey|Canada|teeth|cold", "Volleyball|net|sand|beach", "Chess|clock|black and white|patience", "Poker|expression|dealer|stakes", "Darts|pub|board|throw",
+    "Marathon|blisters|medal|water", "Karate|barefoot|bow|kick", "Archery|string|steady|bullseye", "Gymnastics|chalk|flip|flexible", "Fencing|mask|sword|duel"
   ] },
   { id: "hobbies", name: "Hobbies", words: [
-    "Knitting|grandma|scarf|needles", "Fishing|lake|patience|boat", "Gardening|backyard|gloves|seeds", "Painting|strokes|canvas|easel", "Yoga|sunrise|breathing|mat",
-    "Karaoke|bar|courage|lyrics", "Baking|timer|oven|flour", "Hiking|boots|trail|views", "Dancing|partner|rhythm|wedding", "Video Games|pause|controller|lives",
-    "Birdwatching|whisper|camouflage|early morning", "Pottery|handmade|clay|wheel", "Skydiving|scream|nerves|plane", "Scuba Diving|flippers|coral|wetsuit", "Jigsaw Puzzle|rainy day|missing|thousand",
-    "Thrifting|vintage|bargain|secondhand", "Origami|delicate|paper|squares", "Rock Climbing|grip|chalk|harness", "Stargazing|looking up|rooftop|countryside", "Roller Skating|disco|wheels|knee pads"
+    "Knitting|scarf|cozy|wool", "Fishing|early|lake|waiting", "Gardening|backyard|gloves|seeds", "Painting|brush|gallery|frame", "Yoga|sunrise|morning|breathing",
+    "Karaoke|bar|courage|screen", "Baking|timer|apron|flour", "Hiking|views|boots|backpack", "Dancing|wedding|music|rhythm", "Video Games|couch|pause|lives",
+    "Birdwatching|whisper|camouflage|early morning", "Pottery|wheel|messy|handmade", "Skydiving|scream|nerves|plane", "Scuba Diving|coral|tank|bubbles", "Jigsaw Puzzle|rainy day|missing|corners",
+    "Thrifting|vintage|bargain|secondhand", "Origami|paper|squares|delicate", "Rock Climbing|chalk|wall|rope", "Stargazing|looking up|rooftop|countryside", "Roller Skating|disco|wheels|rink"
   ] },
   { id: "brands", name: "Brands", words: [
-    "Nike|check|swoosh|sneakers", "Apple|bite|expensive|charger", "McDonald's|golden|fries|clown", "Starbucks|sizes|morning|cup", "IKEA|meatballs|instructions|Sweden",
-    "Netflix|password|subtitles|couch", "Lego|pieces|click|childhood", "Coca-Cola|fizz|red|polar bear", "Amazon|tracking|cardboard|returns", "Disney|magic|princess|castle",
-    "Tesla|charging|electric|quiet", "Google|curious|answers|argument", "Spotify|shuffle|playlist|green", "TikTok|screen time|viral|teenagers", "Uber|rating|ride|surge",
-    "Red Bull|awake|extreme sports|can", "Adidas|stripes|tracksuit|Germany", "Rolex|crown|gold|luxury", "Ferrari|engine|pit stop|millionaire", "Crocs|socks|slippers|holes"
+    "Nike|check|athletes|running", "Apple|bite|expensive|charger", "McDonald's|golden|clown|happy", "Starbucks|sizes|morning|cup", "IKEA|flat|maze|meatballs",
+    "Netflix|password|red|subtitles", "Lego|click|childhood|barefoot", "Coca-Cola|secret|fizz|polar bear", "Amazon|tracking|doorstep|boxes", "Disney|mouse|songs|magic",
+    "Tesla|charging|quiet|billionaire", "Google|curious|argument|colors", "Spotify|green|ads|wrapped", "TikTok|teenagers|dance|screen time", "Uber|late night|rating|ride",
+    "Red Bull|awake|can|wings", "Adidas|stripes|Germany|sneakers", "Rolex|crown|gold|luxury", "Ferrari|engine|pit stop|millionaire", "Crocs|socks|slippers|holes"
   ] },
   { id: "tech", name: "Tech & Internet", words: [
-    "Wi-Fi|lag|signal|buffering", "Emoji|texting|faces|reaction", "Selfie|angle|filter|arm", "Hashtag|caption|topic|symbol", "Podcast|episodes|commute|hosts",
-    "Drone|footage|hover|buzzing", "Robot|factory|beep|metal", "Bluetooth|pairing|wireless|speaker", "Screenshot|proof|gallery|evidence", "Meme|viral|funny|template",
-    "Phone Charger|tangled|bedside|outlet", "Laptop|hinge|keyboard|battery", "Virtual Reality|headset|another world|goggles", "Email|subject|unread|signature", "QR Code|menu|scan|square",
-    "Smartwatch|steps|wrist|notifications", "Autocorrect|spelling|keyboard|apology", "Group Chat|muted|notifications|family", "Printer|jam|ink|office", "Chatbot|assistant|essay|customer service"
+    "Wi-Fi|bars|buffering|password", "Emoji|texting|reaction|yellow", "Selfie|angle|filter|arm", "Hashtag|caption|topic|symbol", "Podcast|commute|weekly|episodes",
+    "Drone|footage|buzzing|sky", "Robot|factory|beep|future", "Bluetooth|speaker|blue|connect", "Screenshot|proof|gallery|evidence", "Meme|share|template|viral",
+    "Phone Charger|tangled|bedside|borrow", "Laptop|keyboard|battery|lap", "Virtual Reality|headset|another world|goggles", "Email|signature|work|forward", "QR Code|menu|scan|square",
+    "Smartwatch|steps|notifications|heartbeat", "Autocorrect|spelling|apology|ducking", "Group Chat|muted|family|plans", "Printer|jam|office|slow", "Chatbot|assistant|essay|customer service"
   ] },
   { id: "nature", name: "Nature & Weather", words: [
-    "Volcano|smoke|temper|Hawaii", "Rainbow|seven|colors|storm", "Thunderstorm|blackout|flash|rumble", "Desert|heat|thirsty|horizon", "Waterfall|shower|cliff|hike",
-    "Snow|melt|footprints|silent", "Moon|glow|howl|rocket", "Sun|freckles|sunscreen|morning", "Tornado|spin|siren|Kansas", "Ocean|deep|salty|blue",
-    "Forest|trail|shade|fairy tale", "Earthquake|fault|shaking|crack", "Fog|headlights|grey|morning", "Iceberg|polar bear|floating|hidden", "Cave|damp|echo|hideout",
-    "Island|coconut|ferry|paradise", "River|canoe|winding|bridge", "Mountain|goat|peak|snow", "Sunset|postcard|evening|orange", "Wind|kite|invisible|direction"
+    "Volcano|smoke|temper|Hawaii", "Rainbow|storm|gold|seven", "Thunderstorm|flash|loud|dogs", "Desert|horizon|heat|sand", "Waterfall|shower|cliff|hike",
+    "Snow|melt|silent|day off", "Moon|rocket|glow|howl", "Sun|freckles|sunscreen|morning", "Tornado|spin|siren|chase", "Ocean|horizon|salty|ship",
+    "Forest|trail|shade|fairy tale", "Earthquake|crack|drill|rumble", "Fog|headlights|grey|thick", "Iceberg|polar bear|floating|hidden", "Cave|damp|hideout|dark",
+    "Island|palm|coconut|ferry", "River|bridge|fish|canoe", "Mountain|goat|snow|climb", "Sunset|postcard|orange|romantic", "Wind|direction|hair|kite"
   ] },
   { id: "music", name: "Music", words: [
-    "Guitar|lessons|campfire|strap", "Piano|pedals|keys|recital", "Drums|tapping|heartbeat|sticks", "Violin|strings|bow|orchestra", "Jazz|solo|lounge|brass",
-    "Hip-Hop|graffiti|beat|baggy", "Opera|gown|dramatic|velvet", "Concert|wristband|tickets|front row", "Saxophone|smooth|brass|jazz", "Choir|angels|rehearsal|robes",
-    "Vinyl Record|crackle|retro|turntable", "K-Pop|choreography|dyed hair|members", "Country Music|Texas|heartbreak|boots", "Playlist|mood|shuffle|road trip", "Harmonica|blues|pocket|cowboy",
-    "Ukulele|tropical|beginner|strum", "Musical|audition|curtain|costumes", "Lullaby|yawn|crib|soft", "Bagpipes|lungs|parade|Scotland", "Microphone|speech|announcement|podium"
+    "Guitar|lessons|campfire|strap", "Piano|black and white|bench|pedals", "Drums|tapping|heartbeat|neighbors", "Violin|screech|chin|strings", "Jazz|solo|lounge|brass",
+    "Hip-Hop|graffiti|beat|baggy", "Opera|gown|velvet|Italian", "Concert|lights|earplugs|wristband", "Saxophone|smooth|curved|jazz", "Choir|angels|rehearsal|robes",
+    "Vinyl Record|crackle|spin|collection", "K-Pop|choreography|dyed hair|members", "Country Music|Texas|boots|trucks", "Playlist|mood|shuffle|road trip", "Harmonica|blues|pocket|cowboy",
+    "Ukulele|tropical|beginner|tiny", "Musical|audition|curtain|costumes", "Lullaby|yawn|crib|soft", "Bagpipes|lungs|parade|loud", "Microphone|speech|announcement|podium"
   ] },
   { id: "events", name: "Holidays & Events", words: [
-    "Christmas|list|sweater|pine", "Halloween|doorbell|costume|candy", "Wedding|cake|aisle|tears", "Birthday|wish|candles|older", "New Year's Eve|kiss|countdown|glitter",
-    "Valentine's Day|crush|reservation|teddy bear", "Easter|hunt|bunny|spring", "Thanksgiving|relatives|autumn|long table", "Graduation|stage|cap|diploma", "Baby Shower|gifts|due date|cupcakes",
-    "Prom|photos|teenagers|corsage", "Road Trip|snacks|backseat|map", "Sleepover|pajamas|pillows|midnight", "Picnic|frisbee|grass|sandwiches", "Job Interview|tie|nervous|resume",
-    "First Date|butterflies|nervous|restaurant", "Surprise Party|lights off|secret|planning", "Fireworks|rooftop|crowd|bang", "Olympics|rings|medal|torch", "Super Bowl|stadium|halftime|commercials"
+    "Christmas|cookies|list|family", "Halloween|doorbell|night|costume", "Wedding|cake|aisle|white", "Birthday|older|presents|wish", "New Year's Eve|glitter|midnight|party",
+    "Valentine's Day|reservation|single|crush", "Easter|Sunday|basket|chocolate", "Thanksgiving|stuffed|relatives|autumn", "Graduation|stage|cap|gown", "Baby Shower|gifts|due date|cupcakes",
+    "Prom|photos|dress|dance", "Road Trip|gas|playlist|snacks", "Sleepover|midnight|ghost stories|pillows", "Picnic|frisbee|grass|park", "Job Interview|tie|handshake|suit",
+    "First Date|restaurant|flowers|nervous", "Surprise Party|lights off|secret|hiding", "Fireworks|rooftop|crowd|sky", "Olympics|world|ceremony|anthem", "Super Bowl|stadium|February|halftime"
   ] },
 ];

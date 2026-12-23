@@ -83,6 +83,12 @@ button { font:inherit; color:inherit; }
 #themes button[aria-pressed="true"] { border-color:var(--paper); }
 .cathead { display:flex; justify-content:space-between; align-items:baseline; margin:22px 0 12px; }
 .cathead button { background:none; border:0; color:var(--accent); font-weight:800; font-size:13px; letter-spacing:.08em; text-transform:uppercase; padding:6px 0; cursor:pointer; }
+.modes { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:5px; margin-top:18px; border-radius:99px; background:rgba(245,240,232,.08); }
+.modes button { border:0; border-radius:99px; min-height:44px; background:none; color:var(--paper); font-weight:800; font-size:15px; cursor:pointer; opacity:.6; transition:background .3s var(--ease), color .3s, opacity .3s; }
+.modes button[aria-pressed="true"] { background:var(--paper); color:var(--ink); opacity:1; }
+#setup[data-mode="loc"] .wordonly { display:none; }
+.back .role-tag { margin-top:22px; }
+.back .role-tag + .hint { margin-top:8px; }
 .cats { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .cat { border:1.5px solid rgba(245,240,232,.16); background:transparent; color:var(--paper); border-radius:16px; padding:14px 12px; font-weight:800; font-size:14px; text-align:left; cursor:pointer; display:flex; gap:8px; align-items:center; transition:background .25s, color .25s, border-color .25s, transform .2s var(--ease); }
 .cat:active { transform:scale(.95); }
@@ -125,6 +131,8 @@ button { font:inherit; color:inherit; }
 /* discuss */
 #discuss .big { font-size:clamp(48px, 16vw, 76px); }
 #discuss .big em { color:var(--accent); font-style:inherit; }
+#discuss .places { margin-bottom:18px; }
+#discuss .places p { font-size:13px; margin-top:8px; line-height:1.5; }
 #discuss p { font-size:16px; font-weight:500; opacity:.7; line-height:1.4; margin:16px 0 0; }
 
 /* how to play sheet */
@@ -157,12 +165,16 @@ button { font:inherit; color:inherit; }
   <section class="screen" id="setup" data-tone="ink">
     <h2>Set up</h2>
     <div class="scroll">
-      <div class="row">
-        <div><b>Players</b><small>3 to 20</small></div>
-        <div class="stepper"><button id="minus" aria-label="Fewer players">−</button><output id="count" aria-live="polite">4</output><button id="plus" aria-label="More players">+</button></div>
+      <div class="modes" id="modes" role="group" aria-label="Game">
+        <button data-mode="word">Secret word</button>
+        <button data-mode="loc">Locations</button>
       </div>
       <div class="row">
-        <div><b id="hintLabel">Hint for the imposter</b><small id="hintNote"></small></div>
+        <div><b>Players</b></div>
+        <div class="stepper"><button id="minus" aria-label="Fewer players">−</button><output id="count" aria-live="polite">4</output><button id="plus" aria-label="More players">+</button></div>
+      </div>
+      <div class="row wordonly">
+        <div><b id="hintLabel">Hint for the imposter</b></div>
         <button class="switch" id="hint" role="switch" aria-checked="true" aria-labelledby="hintLabel"></button>
       </div>
       <div class="row">
@@ -173,8 +185,8 @@ button { font:inherit; color:inherit; }
           <button data-theme-id="lime" aria-label="Lime" style="--sw:#c8f03c"></button>
         </div>
       </div>
-      <div class="cathead"><span class="label">Categories · <span id="catCount"></span></span><button id="allBtn">Select all</button></div>
-      <div class="cats" id="cats"></div>
+      <div class="cathead wordonly"><span class="label">Categories · <span id="catCount"></span></span><button id="allBtn">Select all</button></div>
+      <div class="cats wordonly" id="cats"></div>
     </div>
     <div class="foot"><button class="btn hot" id="startBtn">Deal the cards</button></div>
   </section>
@@ -199,9 +211,9 @@ button { font:inherit; color:inherit; }
     <div>
       <div class="label">Everyone's in</div>
       <div class="big" style="margin-top:10px">Player <em id="starter">1</em><br>goes first</div>
-      <p>Go round the circle. Each of you says one word that fits the secret word, vague enough that the imposter can't work it out. Then vote.</p>
     </div>
     <div class="spacer"></div>
+    <div class="places" id="places" hidden><div class="label">Possible locations</div><p id="placeList"></p></div>
     <div>
       <button class="btn hot" id="revealBtn">Reveal the imposter</button>
       <button class="btn ghost" id="peekBtn">Forgot your word? Show cards again</button>
@@ -214,9 +226,9 @@ button { font:inherit; color:inherit; }
         <div class="flip">
           <div class="face front"><div class="label">Votes are in</div><div class="who" style="font-size:40px">Who was it?</div><div class="tap">Tap to reveal</div></div>
           <div class="face back">
-            <div class="label">The imposter was</div>
+            <div class="label" id="resWho">The imposter was</div>
             <div class="word imp">Player <span id="impNum"></span></div>
-            <div class="wordbox"><div class="label">The word · <span id="resCat"></span></div><div class="w" id="resWord"></div></div>
+            <div class="wordbox"><div class="label"><span id="resWhat">The word · </span><span id="resCat"></span></div><div class="w" id="resWord"></div></div>
             <div class="sub" id="resHint"></div>
           </div>
         </div>
@@ -236,12 +248,14 @@ button { font:inherit; color:inherit; }
       <li><b>Give clues</b>Take turns saying one word that fits the secret word. Too obvious and the imposter catches on; too vague and you look guilty.</li>
       <li><b>Bluff</b>The imposter doesn't know the word and has to blend in, using everyone else's clues (and a hint, if that's switched on).</li>
       <li><b>Vote</b>Talk it over and point at who you think is faking. Then reveal.</li>
+      <li><b>Locations</b>Everyone but the spy sees the same place and their own role there. Ask each other questions to sniff out the spy; the spy tries to work out where you are.</li>
       <li><b>Last chance</b>A caught imposter can still steal the win by guessing the secret word.</li>
     </ol>
     <button class="btn" id="howClose">Got it</button>
   </div>
 </main>
 <script src="words.js"></script>
+<script src="locations.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -29,10 +29,11 @@
     hint: read(local, "hint", true) !== false,
     cats: new Set(sessionCats()),                     // a new visit starts with no category picked; a reload keeps them
     theme: String(read(local, "theme", "")),
+    mode: read(local, "mode", "word") === "loc" ? "loc" : "word",   // "word": secret word, "loc": locations and roles
   };
   function saveSettings() {
     write(local, "players", settings.players); write(local, "hint", settings.hint);
-    write(session, "cats", [...settings.cats]); write(local, "theme", settings.theme);
+    write(session, "cats", [...settings.cats]); write(local, "theme", settings.theme); write(local, "mode", settings.mode);
   }
   const savedUsed = read(local, "used", []);
   const used = new Set(Array.isArray(savedUsed) ? savedUsed : []);
@@ -70,18 +71,45 @@
     used.add(pick.word); write(local, "used", [...used]);
     return pick;
   }
-  function newRound() {
-    const pick = pickWord();
-    round = {
-      word: pick.word, cat: pick.cat, hint: settings.hint ? pick.hint : null,
-      n: settings.players, imposter: rand(settings.players), starter: rand(settings.players),
-      i: 0, revealed: false,
-    };
+  function pickLocation() {
+    let pool = LOCATIONS.filter(l => !used.has("loc:" + l.name));
+    if (!pool.length) {                             // every location has been played: start over
+      const last = round && round.word;
+      for (const l of LOCATIONS) used.delete("loc:" + l.name);
+      pool = LOCATIONS.filter(l => l.name !== last);
+    }
+    const pick = pool[rand(pool.length)];
+    used.add("loc:" + pick.name); write(local, "used", [...used]);
+    return pick;
   }
+  function shuffled(list) {
+    const out = list.slice();
+    for (let k = out.length - 1; k > 0; k--) { const j = rand(k + 1); [out[k], out[j]] = [out[j], out[k]]; }
+    return out;
+  }
+  function newRound() {
+    const n = settings.players, imposter = rand(n), starter = rand(n);
+    if (settings.mode === "loc") {
+      const loc = pickLocation();
+      let deck = [];
+      const roles = [];
+      for (let k = 0; k < n; k++) {
+        if (k === imposter) { roles.push(null); continue; }
+        if (!deck.length) deck = shuffled(loc.roles);
+        roles.push(deck.pop());
+      }
+      round = { mode: "loc", word: loc.name, cat: "Location", hint: null, roles, n, imposter, starter, i: 0, revealed: false };
+      return;
+    }
+    const pick = pickWord();
+    round = { mode: "word", word: pick.word, cat: pick.cat, hint: settings.hint ? pick.hint : null, n, imposter, starter, i: 0, revealed: false };
+  }
+  const spy = () => round && round.mode === "loc";   // the odd one out is called the spy in Locations
   function validRound(r) {
     return !!r && typeof r.word === "string" && typeof r.cat === "string" && Number.isInteger(r.n) &&
       r.n >= MIN_PLAYERS && r.n <= MAX_PLAYERS && Number.isInteger(r.imposter) && r.imposter >= 0 && r.imposter < r.n &&
-      Number.isInteger(r.starter) && r.starter >= 0 && r.starter < r.n && Number.isInteger(r.i) && r.i >= 0 && r.i <= r.n;
+      Number.isInteger(r.starter) && r.starter >= 0 && r.starter < r.n && Number.isInteger(r.i) && r.i >= 0 && r.i <= r.n &&
+      (r.mode !== "loc" || (Array.isArray(r.roles) && r.roles.length === r.n));
   }
 
   /* ---------- moving between screens ---------- */
@@ -119,12 +147,14 @@
       $("minus").disabled = settings.players <= MIN_PLAYERS;
       $("plus").disabled = settings.players >= MAX_PLAYERS;
       $("hint").setAttribute("aria-checked", String(settings.hint));
-      $("hintNote").textContent = settings.hint ? "They get one vague clue word" : "They get nothing at all";
       const n = settings.cats.size;
       $("catCount").textContent = n === CATEGORIES.length ? "All" : n + " of " + CATEGORIES.length;
       $("allBtn").textContent = n === CATEGORIES.length ? "Clear" : "Select all";
-      $("startBtn").disabled = n === 0;
-      $("startBtn").textContent = n ? "Deal the cards" : "Pick a category";
+      const ready = settings.mode === "loc" || n > 0;
+      $("startBtn").disabled = !ready;
+      $("startBtn").textContent = ready ? "Deal the cards" : "Pick a category";
+      $("setup").dataset.mode = settings.mode;
+      for (const b of document.querySelectorAll("#modes [data-mode]")) b.setAttribute("aria-pressed", String(b.dataset.mode === settings.mode));
       for (const b of document.querySelectorAll("#cats .cat")) {
         const on = settings.cats.has(b.dataset.id);
         b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
@@ -147,12 +177,13 @@
       back.dataset.role = r.imposter ? "imposter" : "civilian";
       if (r.imposter) {
         back.replaceChildren(
-          el("div", "label", "You are the"), el("div", "word imp", "Imposter"));
+          el("div", "label", "You are the"), el("div", "word imp", r.spy ? "Spy" : "Imposter"));
         if (r.hint) back.append(el("div", "hint", r.hint, "data-hint"));
       } else {
         const word = el("div", "word", r.word, "data-word");
         back.replaceChildren(
-          el("div", "label cat-tag", r.cat, "data-cat"), el("div", "label", "Secret word"), word);
+          el("div", "label cat-tag", r.cat, "data-cat"), ...(r.role ? [] : [el("div", "label", "Secret word")]), word);
+        if (r.role) back.append(el("div", "label role-tag", "Your role"), el("div", "hint", r.role, "data-role-name"));
       }
       if (!r.imposter) fit(back.querySelector("[data-word]"), 54);
       $("card").classList.add("open");
@@ -170,7 +201,13 @@
         card.classList.remove("pre");
       });
     },
-    discuss() { $("starter").textContent = round.starter + 1; },
+    discuss() {
+      $("starter").textContent = round.starter + 1;
+      $("revealBtn").textContent = spy() ? "Reveal the spy" : "Reveal the imposter";
+      $("places").hidden = !spy();
+      if (spy()) $("placeList").textContent = LOCATIONS.map(l => l.name.replace(/ /g, "\u00a0")).join(" · ");
+      $("peekBtn").textContent = spy() ? "Forgot your card? Show cards again" : "Forgot your word? Show cards again";
+    },
     sealed() {                                      // the answer, face down
       $("revealCard").classList.remove("open");
       $("impNum").textContent = ""; $("resWord").textContent = ""; $("resCat").textContent = ""; $("resHint").textContent = "";
@@ -178,9 +215,11 @@
     },
     answer() {
       $("impNum").textContent = round.imposter + 1;
+      $("resWho").textContent = spy() ? "The spy was" : "The imposter was";
+      $("resWhat").textContent = spy() ? "The " : "The word · ";
       $("resCat").textContent = round.cat;
       $("resWord").textContent = round.word; fit($("resWord"), 30);
-      $("resHint").textContent = round.hint ? "The imposter's hint was “" + round.hint + "”" : "The imposter had no hint";
+      $("resHint").textContent = spy() ? "" : round.hint ? "The imposter's hint was “" + round.hint + "”" : "The imposter had no hint";
       $("revealCard").classList.add("open");
       $("result").classList.add("revealed");
     },
@@ -188,14 +227,15 @@
 
   /* ---------- what the buttons do ---------- */
   function deal() {
-    if (!settings.cats.size) return;
+    if (settings.mode !== "loc" && !settings.cats.size) return;
     newRound(); shown = false; busy = false;
     view.player(); go("deal");
   }
   function reveal() {
     if (screen !== "deal" || shown || busy) return;
     shown = true;
-    view.role(round.i === round.imposter ? { imposter: true, hint: round.hint } : { imposter: false, word: round.word, cat: round.cat });
+    view.role(round.i === round.imposter ? { imposter: true, hint: round.hint, spy: spy() }
+      : { imposter: false, word: round.word, cat: round.cat, role: spy() ? round.roles[round.i] : null });
   }
   function pass() {
     if (screen !== "deal" || !shown || busy) return;
@@ -250,6 +290,7 @@
     settings.cats = new Set(settings.cats.size === CATEGORIES.length ? [] : allCats());
     saveSettings(); view.setup();
   });
+  for (const b of document.querySelectorAll("#modes [data-mode]")) b.addEventListener("click", () => { settings.mode = b.dataset.mode; saveSettings(); view.setup(); });
   press("minus", () => step(-1)); press("plus", () => step(1));
   press("hint", () => { settings.hint = !settings.hint; saveSettings(); view.setup(); });
   press("startBtn", deal); press("againBtn", deal);
